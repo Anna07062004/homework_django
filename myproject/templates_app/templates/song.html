@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Песня на {{ language }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 500px;
+            text-align: center;
+        }
+        h1 {
+            color: #4a148c;
+            margin-bottom: 10px;
+        }
+        .language-tag {
+            display: inline-block;
+            background: #7b1fa2;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .lyrics {
+            font-size: 24px;
+            font-style: italic;
+            color: #333;
+            line-height: 1.8;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            white-space: pre-line;
+        }
+        .artist {
+            color: #666;
+            font-size: 18px;
+        }
+        .menu {
+            margin-top: 20px;
+        }
+        .menu a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #7b1fa2;
+        }
+        .menu a:hover { color: #e53935; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Песня</h1>
+        <div class="language-tag">{{ language }}</div>
+        
+        <div class="lyrics">{{ text }}</div>
+        
+        <div class="artist">Исполнитель: {{ artist }}</div>
+        
+        <div class="menu">
+            <a href="/">English</a> |
+            <a href="/fr">Français</a> |
+            <a href="/de">Deutsch</a> |
+            <a href="/es">Español</a>
+        </div>
+    </div>
+</body>
+</html>

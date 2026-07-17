@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ brand }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 50px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1a237e;
+            border-bottom: 3px solid #1a237e;
+            padding-bottom: 10px;
+        }
+        .info-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .models {
+            margin-top: 20px;
+        }
+        .models li {
+            padding: 5px 0;
+        }
+        .menu {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .menu a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #1565c0;
+        }
+        .menu a:hover { color: #e53935; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ brand }}</h1>
+        
+        <div class="info-item"><strong>Страна:</strong> {{ country }}</div>
+        <div class="info-item"><strong>Год основания:</strong> {{ founded }}</div>
+        
+        <div class="models">
+            <h3>Популярные модели:</h3>
+            <ul>
+                {% for model in popular_models %}
+                <li>{{ model }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <div class="menu">
+            <a href="/toyota">Toyota</a>
+            <a href="/honda">Honda</a>
+            <a href="/renault">Renault</a>
+            <a href="/">Назад</a>
+        </div>
+    </div>
+</body>
+</html>
