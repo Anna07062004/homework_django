@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff3e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 450px;
+            width: 100%;
+        }
+        h1 {
+            color: #e65100;
+            text-align: center;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .radio-group {
+            margin: 10px 0;
+        }
+        .radio-group label {
+            display: inline;
+            margin-right: 20px;
+            font-weight: normal;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #e65100;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #bf360c;
+        }
+        .result {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+        .menu {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .menu a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #e65100;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Калькулятор</h1>
+        <p style="text-align: center; color: #666;">Введите 3 числа через пробел</p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Числа (например: 10 25 7):</label>
+                <input type="text" name="numbers" placeholder="10 25 7" required>
+            </div>
+            
+            <div class="radio-group">
+                <label><input type="radio" name="operation" value="min" required> Минимум</label>
+                <label><input type="radio" name="operation" value="max"> Максимум</label>
+                <label><input type="radio" name="operation" value="avg"> Среднее</label>
+            </div>
+            
+            <button type="submit">Вычислить</button>
+        </form>
+        
+        {% if result %}
+            <div class="result">
+                <strong>{{ result }}</strong>
+            </div>
+        {% endif %}
+        
+        <div class="menu">
+            <a href="/">Главная</a>
+        </div>
+    </div>
+</body>
+</html>

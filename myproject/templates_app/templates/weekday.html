@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>День недели</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: lightblue;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.5s;
+        }
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        h1 {
+            font-size: 48px;
+            color: #333;
+        }
+        .emoji {
+            font-size: 100px;
+            display: block;
+            margin: 20px 0;
+        }
+        .menu {
+            margin-top: 30px;
+        }
+        .menu a {
+            text-decoration: none;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ day_name }}</h1>
+        <p>Сегодня {{ day_name|lower }}</p>
+        
+        <div class="menu">
+            <a href="/">На главную</a>
+        </div>
+    </div>
+</body>
+</html>

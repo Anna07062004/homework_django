@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Наушники</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #1a237e;
+            text-align: center;
+        }
+        .error {
+            color: #e53935;
+            text-align: center;
+            padding: 20px;
+            background: #ffebee;
+            border-radius: 10px;
+        }
+        .info-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .features {
+            margin-top: 15px;
+        }
+        .features li {
+            padding: 5px 0;
+        }
+        .menu {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .menu a {
+            text-decoration: none;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Модель наушников</h1>
+        
+        {% if error %}
+            <div class="error">
+                <p><strong> {{ error }}</strong></p>
+                <p style="font-size: 14px; color: #666;">Пример: ?model=budslive</p>
+            </div>
+        {% else %}
+            <div class="info-item"><strong>Модель:</strong> {{ headphone.name }}</div>
+            <div class="info-item"><strong>Тип:</strong> {{ headphone.type }}</div>
+            <div class="info-item"><strong>Время работы:</strong> {{ headphone.battery }}</div>
+            
+            <div class="features">
+                <strong>Особенности:</strong>
+                <ul>
+                    {% for feature in headphone.features %}
+                    <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        
+        <div class="menu">
+            <a href="/">На главную</a>
+        </div>
+    </div>
+</body>
+</html>
