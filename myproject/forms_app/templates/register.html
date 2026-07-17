@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #1b5e20;
+            text-align: center;
+        }
+        .form-group {
+            margin: 12px 0;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        input[type="text"], input[type="email"], input[type="number"], textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .checkbox-group {
+            margin: 15px 0;
+        }
+        .checkbox-group label {
+            display: inline;
+            font-weight: normal;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1b5e20;
+        }
+        .result {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .result-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .menu {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .menu a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Регистрация в магазине</h1>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Имя:</label>
+                <input type="text" name="first_name" required>
+            </div>
+            <div class="form-group">
+                <label>Фамилия:</label>
+                <input type="text" name="last_name" required>
+            </div>
+            <div class="form-group">
+                <label>Возраст:</label>
+                <input type="number" name="age" min="1" required>
+            </div>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label>Пол:</label>
+                <select name="gender" required>
+                    <option value="">Выберите...</option>
+                    <option value="Мужской">Мужской</option>
+                    <option value="Женский">Женский</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Адрес доставки:</label>
+                <textarea name="address" rows="3" required></textarea>
+            </div>
+            
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="subscribe" checked>
+                    Хотите подписаться на новости нашего интернет-магазина?
+                </label>
+            </div>
+            
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+        
+        {% if user_data %}
+            <div class="result">
+                <h3 style="text-align: center; color: #1b5e20;">✅ Данные пользователя</h3>
+                <div class="result-item"><strong>Имя:</strong> {{ user_data.first_name }}</div>
+                <div class="result-item"><strong>Фамилия:</strong> {{ user_data.last_name }}</div>
+                <div class="result-item"><strong>Возраст:</strong> {{ user_data.age }}</div>
+                <div class="result-item"><strong>Email:</strong> {{ user_data.email }}</div>
+                <div class="result-item"><strong>Пол:</strong> {{ user_data.gender }}</div>
+                <div class="result-item"><strong>Адрес:</strong> {{ user_data.address }}</div>
+                <div class="result-item">
+                    <strong>Подписка на новости:</strong> 
+                    {% if user_data.subscribe %} Да {% else %} Нет {% endif %}
+                </div>
+            </div>
+        {% endif %}
+        
+        <div class="menu">
+            <a href="/">Главная</a>
+        </div>
+    </div>
+</body>
+</html>

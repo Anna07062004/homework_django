@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Книги {{ writer }} за {{ year }} год</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e3f2fd;
+            padding: 50px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        h1 { color: #0d47a1; }
+        .book-item {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .menu {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .menu a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Книги {{ writer }} за {{ year }} год</h1>
+        
+        {% if books %}
+            <p>Найдено книг: {{ books|length }}</p>
+            {% for book in books %}
+            <div class="book-item">{{ book }}</div>
+            {% endfor %}
+        {% else %}
+            <p>Книг за этот год не найдено.</p>
+        {% endif %}
+        
+        <div class="menu">
+            <a href="/">Главная</a>
+            <a href="/writers">Писатели</a>
+            <a href="/books">Топ книг</a>
+            <a href="/writers/{{ writer_lower }}">Страница писателя</a>
+        </div>
+    </div>
+</body>
+</html>

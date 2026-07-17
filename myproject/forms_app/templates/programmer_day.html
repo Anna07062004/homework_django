@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>День программиста</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a237e, #0d47a1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            color: #1a237e;
+        }
+        .emoji {
+            font-size: 60px;
+        }
+        .form-group {
+            margin: 20px 0;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #1a237e;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 18px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #1a237e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #283593;
+        }
+        .result {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .result h2 {
+            color: #1b5e20;
+            margin: 0;
+            font-size: 24px;
+        }
+        .result p {
+            font-size: 18px;
+            margin: 10px 0 0 0;
+        }
+        .menu {
+            margin-top: 20px;
+        }
+        .menu a {
+            text-decoration: none;
+            color: #1a237e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>День программиста</h1>
+        <p style="color: #666;">Введите год, чтобы узнать дату</p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Год:</label>
+                <input type="number" name="year" min="1" max="9999" required>
+            </div>
+            <button type="submit">Узнать дату</button>
+        </form>
+        
+        {% if result %}
+            <div class="result">
+                <h2>{{ result }}</h2>
+                <p>Это 256-й день года</p>
+            </div>
+        {% endif %}
+        
+        <div class="menu">
+            <a href="/">На главную</a>
+        </div>
+    </div>
+</body>
+</html>

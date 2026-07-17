@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Писатели</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8eaf6;
+            padding: 50px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        h1 { color: #283593; text-align: center; }
+        .writer-item {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .writer-item a {
+            text-decoration: none;
+            color: #1565c0;
+            font-size: 18px;
+        }
+        .writer-item a:hover { color: #e53935; }
+        .menu { text-align: center; margin-top: 20px; }
+        .menu a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Писатели</h1>
+        
+        {% for key, writer in writers.items %}
+        <div class="writer-item">
+            <a href="/writers/{{ key }}">{{ writer.name }}</a>
+            <span style="color: #666; font-size: 14px;">({{ writer.nationality }})</span>
+        </div>
+        {% endfor %}
+        
+        <div class="menu">
+            <a href="/">Главная</a>
+            <a href="/writers">Писатели</a>
+            <a href="/books">Топ книг</a>
+        </div>
+    </div>
+</body>
+</html>
